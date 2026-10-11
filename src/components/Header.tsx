@@ -227,11 +227,11 @@ export default function Header() {
                                 <p className="text-xs text-gray-500 mt-0.5">
                                   {locale === "th" ? "โดย" : "by"}{" "}
                                   <span className="font-semibold text-gray-700">{n.actorName}</span>
-                                  {" · ฿"}{formatCurrency(n.total || 0)}
+                                  {" · $"}{formatCurrency(n.total || 0)}
                                 </p>
                               ) : (
                                 <p className="text-xs text-gray-500 mt-0.5">
-                                  {n.branchName} · ฿{formatCurrency(n.total || 0)}
+                                  {n.branchName} · ${formatCurrency(n.total || 0)}
                                 </p>
                               )}
                               <p className="text-[10px] text-gray-400 mt-1">

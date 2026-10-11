@@ -302,7 +302,7 @@ export default function AdminSidebar() {
                           <span className="font-mono text-primary">#{n.orderNumber}</span>
                         </p>
                         <p className="text-xs text-on-surface-variant mt-0.5">
-                          {n.branchName} · ฿{formatCurrency(n.total || 0)}
+                          {n.branchName} · ${formatCurrency(n.total || 0)}
                         </p>
                         <p className="text-[10px] text-on-surface-variant/60 mt-1">
                           {timeAgo(n.timestamp, locale)}
@@ -373,7 +373,7 @@ export default function AdminSidebar() {
                           <span className="font-mono text-primary">#{n.orderNumber}</span>
                         </p>
                         <p className="text-xs text-on-surface-variant mt-0.5">
-                          {n.branchName} · ฿{formatCurrency(n.total || 0)}
+                          {n.branchName} · ${formatCurrency(n.total || 0)}
                         </p>
                         <p className="text-[10px] text-on-surface-variant/60 mt-1">
                           {timeAgo(n.timestamp, locale)}

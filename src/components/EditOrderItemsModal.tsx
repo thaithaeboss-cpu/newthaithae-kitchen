@@ -297,7 +297,7 @@ export default function EditOrderItemsModal({ order, actor, onClose, onSaved }: 
                         )}
                       </div>
                       <p className="text-xs text-on-surface-variant mt-0.5">
-                        ฿{line.unitPrice.toLocaleString()} / {line.unit}
+                        ${line.unitPrice.toLocaleString()} / {line.unit}
                         {!isAdded && (
                           <>
                             {' · '}
@@ -358,7 +358,7 @@ export default function EditOrderItemsModal({ order, actor, onClose, onSaved }: 
                             : (locale === 'th' ? 'รวม' : 'Total')}
                     </span>
                     <span className={`font-semibold ${removed ? 'line-through text-on-surface-variant' : 'text-on-surface'}`}>
-                      ฿{formatBaht(line.total)}
+                      ${formatBaht(line.total)}
                     </span>
                   </div>
                   {stockErr && (
@@ -412,7 +412,7 @@ export default function EditOrderItemsModal({ order, actor, onClose, onSaved }: 
                             {locale === 'th' ? p.nameTh : p.nameEn}
                           </span>
                           <span className="block text-[11px] text-on-surface-variant">
-                            ฿{unitPrice.toLocaleString()} / {p.unit} · {locale === 'th' ? 'สต็อก' : 'stock'} {p.stock}
+                            ${unitPrice.toLocaleString()} / {p.unit} · {locale === 'th' ? 'สต็อก' : 'stock'} {p.stock}
                           </span>
                         </span>
                       </button>
@@ -442,11 +442,11 @@ export default function EditOrderItemsModal({ order, actor, onClose, onSaved }: 
           <div className="space-y-1 text-sm">
             <div className="flex justify-between text-on-surface-variant">
               <span>{locale === 'th' ? 'ยอดเดิม' : 'Original total'}</span>
-              <span className="line-through">฿{formatBaht(order.total)}</span>
+              <span className="line-through">${formatBaht(order.total)}</span>
             </div>
             <div className="flex justify-between font-bold text-on-surface text-base">
               <span>{locale === 'th' ? 'ยอดใหม่' : 'New total'}</span>
-              <span className="text-primary">฿{formatBaht(total)}</span>
+              <span className="text-primary">${formatBaht(total)}</span>
             </div>
           </div>
 

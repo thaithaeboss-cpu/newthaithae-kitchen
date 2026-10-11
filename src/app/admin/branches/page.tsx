@@ -235,7 +235,7 @@ export default function BranchesPage() {
                 </div>
                 <div className="bg-surface-container rounded-lg p-3 text-center">
                   <p className="text-lg font-bold text-on-surface">
-                    ฿{(monthlyStats[b.id]?.spent ?? 0).toLocaleString('th-TH', {
+                    ${(monthlyStats[b.id]?.spent ?? 0).toLocaleString('th-TH', {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}

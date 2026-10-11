@@ -904,7 +904,7 @@ export function useDashboardStats(branchId?: string) {
 
 export interface BranchMonthlyStat {
   orders: number; // orders created this month, excluding cancelled
-  spent: number;  // ฿ of orders delivered this month
+  spent: number;  // $ of orders delivered this month
 }
 
 // One month-scoped query for all branches, grouped by branchId client-side —

@@ -176,7 +176,7 @@ export default function AdminDashboard() {
   const kpis = [
     {
       label: t('revenue_today'),
-      value: `฿${revenueToday.toLocaleString('th-TH', { minimumFractionDigits: 0 })}`,
+      value: `$${revenueToday.toLocaleString('th-TH', { minimumFractionDigits: 0 })}`,
       icon: 'payments',
       trend: '+12.5%',
       trendUp: true,
@@ -363,7 +363,7 @@ export default function AdminDashboard() {
             {last7DaysRevenue.map((d) => (
               <div key={d.day} className="flex-1 flex flex-col items-center gap-2">
                 <span className="text-xs text-on-surface-variant font-medium">
-                  ฿{(d.value / 1000).toFixed(0)}k
+                  ${(d.value / 1000).toFixed(0)}k
                 </span>
                 <div
                   className="w-full bg-primary rounded-t-md transition-all duration-500"

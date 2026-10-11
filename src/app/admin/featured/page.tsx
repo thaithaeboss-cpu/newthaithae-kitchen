@@ -144,7 +144,7 @@ export default function FeaturedProductsPage() {
                 <p className="text-sm font-semibold text-on-surface leading-tight">
                   {locale === 'th' ? p.nameTh : p.nameEn}
                 </p>
-                <p className="text-xs text-primary font-medium mt-1">฿{p.price.toLocaleString()}</p>
+                <p className="text-xs text-primary font-medium mt-1">${p.price.toLocaleString()}</p>
               </button>
             );
           })}

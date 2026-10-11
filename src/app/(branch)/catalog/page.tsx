@@ -121,7 +121,7 @@ function ProductCard({ product, isFavorite, onToggleFavorite, customerType }: { 
           {locale === 'th' ? product.nameTh : product.nameEn}
         </h3>
         <p className="font-headline font-bold text-primary text-base mt-0.5">
-          ฿{effectivePrice(product, customerType).toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">/ {product.unit}</span>
+          ${effectivePrice(product, customerType).toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">/ {product.unit}</span>
         </p>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span className={`w-1.5 h-1.5 rounded-full ${stockColor} shrink-0`} />

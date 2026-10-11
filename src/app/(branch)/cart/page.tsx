@@ -248,7 +248,7 @@ export default function CartPage() {
                       {locale === 'th' ? item.product.nameTh : item.product.nameEn}
                     </h3>
                     <p className="text-xs text-on-surface-variant mt-0.5">
-                      ฿{unitPrice.toLocaleString()} / {locale === 'th' ? item.product.unitTh : item.product.unit}
+                      ${unitPrice.toLocaleString()} / {locale === 'th' ? item.product.unitTh : item.product.unit}
                     </p>
                   </div>
                   <button
@@ -291,7 +291,7 @@ export default function CartPage() {
 
                   {/* Line total */}
                   <p className="font-bold text-primary text-sm">
-                    ฿{lineTotal.toLocaleString()}
+                    ${lineTotal.toLocaleString()}
                   </p>
                 </div>
               </div>
@@ -307,7 +307,7 @@ export default function CartPage() {
           <div className="flex justify-between font-bold text-on-surface text-base">
             <span>{t('total')}</span>
             <span className="text-primary font-headline text-lg">
-              ฿{cartTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+              ${cartTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
             </span>
           </div>
         </div>
@@ -341,7 +341,7 @@ export default function CartPage() {
                     {locale === 'th' ? item.product.nameTh : item.product.nameEn} x{item.quantity}
                   </span>
                   <span className="text-on-surface-variant">
-                    ฿{(unitPriceFor(item.product) * item.quantity).toLocaleString()}
+                    ${(unitPriceFor(item.product) * item.quantity).toLocaleString()}
                   </span>
                 </div>
               ))}
@@ -351,7 +351,7 @@ export default function CartPage() {
               <div className="flex justify-between font-bold text-on-surface text-base">
                 <span>{t('total')}</span>
                 <span className="text-primary font-headline">
-                  ฿{cartTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                  ${cartTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>

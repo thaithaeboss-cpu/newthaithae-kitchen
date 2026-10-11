@@ -324,7 +324,7 @@ export default function NewOrderPage() {
                         {locale === 'th' ? p.nameTh : p.nameEn}
                       </p>
                       <p className="text-xs text-primary font-bold">
-                        ฿{unitPrice.toLocaleString()}{' '}
+                        ${unitPrice.toLocaleString()}{' '}
                         <span className="font-normal text-on-surface-variant">
                           / {p.unit}
                         </span>
@@ -391,11 +391,11 @@ export default function NewOrderPage() {
                         {locale === 'th' ? l.product.nameTh : l.product.nameEn}
                       </p>
                       <p className="text-xs text-on-surface-variant">
-                        {l.qty} × ฿{l.unitPrice.toLocaleString()}
+                        {l.qty} × ${l.unitPrice.toLocaleString()}
                       </p>
                     </div>
                     <span className="font-semibold text-on-surface shrink-0">
-                      ฿{formatBaht(l.total)}
+                      ${formatBaht(l.total)}
                     </span>
                   </div>
                 ))}
@@ -420,7 +420,7 @@ export default function NewOrderPage() {
             <div className="mt-4 pt-3 border-t border-outline-variant/40 space-y-1 text-sm">
               <div className="flex justify-between font-bold text-on-surface text-base">
                 <span>{locale === 'th' ? 'รวม' : 'Total'}</span>
-                <span className="text-primary">฿{formatBaht(grandTotal)}</span>
+                <span className="text-primary">${formatBaht(grandTotal)}</span>
               </div>
             </div>
 

@@ -218,11 +218,11 @@ export default function CustomersPage() {
                         <td className="px-4 py-3 text-on-surface-variant text-xs">{c.email}</td>
                         <td className="px-4 py-3 text-center text-on-surface">{creditTerms}</td>
                         <td className="px-4 py-3 text-right text-on-surface font-medium">
-                          ฿{c.creditLimit.toLocaleString()}
+                          ${c.creditLimit.toLocaleString()}
                         </td>
                         <td className="px-4 py-3 text-right">
                           <p className={`font-medium ${usage > 80 ? 'text-red-600' : usage > 50 ? 'text-amber-600' : 'text-on-surface'}`}>
-                            ฿{c.outstandingBalance.toLocaleString()}
+                            ${c.outstandingBalance.toLocaleString()}
                           </p>
                           <div className="w-full h-1.5 bg-surface-container-high rounded-full mt-1">
                             <div
@@ -298,12 +298,12 @@ export default function CustomersPage() {
                   <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-outline-variant/20">
                     <div>
                       <p className="text-xs text-on-surface-variant">{t('credit_limit')}</p>
-                      <p className="font-medium text-on-surface text-sm">฿{c.creditLimit.toLocaleString()}</p>
+                      <p className="font-medium text-on-surface text-sm">${c.creditLimit.toLocaleString()}</p>
                     </div>
                     <div>
                       <p className="text-xs text-on-surface-variant">{t('outstanding_balance')} ({usage}%)</p>
                       <p className={`font-medium text-sm ${usage > 80 ? 'text-red-600' : 'text-on-surface'}`}>
-                        ฿{c.outstandingBalance.toLocaleString()}
+                        ${c.outstandingBalance.toLocaleString()}
                       </p>
                     </div>
                   </div>

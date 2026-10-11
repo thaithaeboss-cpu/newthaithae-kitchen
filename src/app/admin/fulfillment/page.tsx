@@ -241,7 +241,7 @@ export default function FulfillmentPage() {
       return `<tr>
         <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;">${name}</td>
         <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:center;">${item.quantity} ${item.unit}</td>
-        <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:right;">฿${formatCurrency(item.total)}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:right;">$${formatCurrency(item.total)}</td>
       </tr>`;
     }).join('');
 
@@ -337,7 +337,7 @@ export default function FulfillmentPage() {
         <tfoot>
           <tr class="total-row">
             <td colspan="2" style="text-align:right">${locale === 'th' ? 'รวมทั้งสิ้น' : 'Grand Total'}</td>
-            <td style="text-align:right;color:#00342b;">฿${formatCurrency(order.total)}</td>
+            <td style="text-align:right;color:#00342b;">$${formatCurrency(order.total)}</td>
           </tr>
         </tfoot>
       </table>
@@ -384,12 +384,14 @@ export default function FulfillmentPage() {
       return an.localeCompare(bn, locale === 'th' ? 'th' : 'en');
     });
     const totalPieces = merged.reduce((s, it) => s + it.quantity, 0);
+    const grandTotal = merged.reduce((s, it) => s + it.total, 0);
 
     const rows = merged.map((item) => {
       const name = locale === 'th' ? item.nameTh : (item.nameEn || item.nameTh);
       return `<tr>
         <td style="padding:11px 12px;border-bottom:1px solid #e5e7eb;font-size:15px;">${name}</td>
         <td style="padding:11px 12px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:700;font-size:17px;white-space:nowrap;">${item.quantity} <span style="font-size:12px;font-weight:400;color:#666;">${item.unit}</span></td>
+        <td style="padding:11px 12px;border-bottom:1px solid #e5e7eb;text-align:right;white-space:nowrap;">$${formatCurrency(item.total)}</td>
       </tr>`;
     }).join('');
 
@@ -458,13 +460,15 @@ export default function FulfillmentPage() {
       <table>
         <thead><tr>
           <th>${locale === 'th' ? 'รายการสินค้า' : 'Item'}</th>
-          <th style="text-align:right">${locale === 'th' ? 'จำนวนที่ต้องเตรียม (รวมทุกสาขา)' : 'Total to prepare (all branches)'}</th>
+          <th style="text-align:right">${locale === 'th' ? 'จำนวนรวม (ทุกสาขา)' : 'Total qty (all branches)'}</th>
+          <th style="text-align:right">${locale === 'th' ? 'ราคา (AUD)' : 'Amount (AUD)'}</th>
         </tr></thead>
         <tbody>${rows}</tbody>
         <tfoot>
           <tr class="total-row">
-            <td style="text-align:right">${locale === 'th' ? 'รวมทั้งหมด' : 'Total pieces'}</td>
-            <td style="text-align:right;color:#00342b;">${totalPieces}</td>
+            <td style="text-align:right">${locale === 'th' ? 'รวมทั้งหมด' : 'Total'}</td>
+            <td style="text-align:right;">${totalPieces}</td>
+            <td style="text-align:right;color:#00342b;">$${formatCurrency(grandTotal)}</td>
           </tr>
         </tfoot>
       </table>
@@ -824,7 +828,7 @@ export default function FulfillmentPage() {
               <div className="mt-3 flex items-center justify-between text-sm">
                 <span className="text-on-surface-variant">{t('order_total')}</span>
                 <span className="font-headline font-bold text-on-surface">
-                  ฿{formatCurrency(order.total)}
+                  ${formatCurrency(order.total)}
                 </span>
               </div>
 
@@ -1043,7 +1047,7 @@ export default function FulfillmentPage() {
                               {item.quantity} {item.unit}
                             </p>
                             <p className="text-xs text-on-surface-variant">
-                              ฿{formatCurrency(item.total)}
+                              ${formatCurrency(item.total)}
                             </p>
                           </div>
                         </button>
@@ -1073,7 +1077,7 @@ export default function FulfillmentPage() {
                   <div className="mt-4 p-3 bg-surface-container rounded-lg flex items-center justify-between text-sm">
                     <span className="text-on-surface-variant">{t('order_total')}</span>
                     <span className="font-headline font-bold text-on-surface">
-                      ฿{formatCurrency(order.total)}
+                      ${formatCurrency(order.total)}
                     </span>
                   </div>
                 </div>

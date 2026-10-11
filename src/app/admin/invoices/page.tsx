@@ -143,7 +143,7 @@ function RecordPaymentModal({
             </div>
             <div className="text-right">
               <p className="text-xs text-on-surface-variant">{t('amount_due')}</p>
-              <p className="font-bold text-primary">฿{formatCurrency(invoice.amountDue)}</p>
+              <p className="font-bold text-primary">${formatCurrency(invoice.amountDue)}</p>
             </div>
           </div>
 
@@ -502,7 +502,7 @@ function CreateInvoiceModal({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <span className="font-mono font-semibold text-sm text-on-surface">{o.orderId}</span>
-                          <span className="font-bold text-sm text-primary">฿{formatCurrency(o.total)}</span>
+                          <span className="font-bold text-sm text-primary">${formatCurrency(o.total)}</span>
                         </div>
                         <div className="flex items-center gap-2 text-xs text-on-surface-variant mt-0.5">
                           <span>{new Date(dateStr).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-US', { day: '2-digit', month: 'short', year: '2-digit' })}</span>
@@ -521,7 +521,7 @@ function CreateInvoiceModal({
                     <span className="text-on-surface-variant">
                       {locale === 'th' ? `เลือกแล้ว ${selectedOrderIds.size} รายการ` : `${selectedOrderIds.size} order(s) selected`}
                     </span>
-                    <span className="font-bold text-primary">฿{formatCurrency(grandTotal)}</span>
+                    <span className="font-bold text-primary">${formatCurrency(grandTotal)}</span>
                   </div>
                 </div>
               )}
@@ -547,14 +547,14 @@ function CreateInvoiceModal({
                   {selectedOrders.map((o) => (
                     <div key={o.id} className="flex items-center justify-between text-xs text-on-surface-variant">
                       <span className="font-mono">{o.orderId}</span>
-                      <span>฿{formatCurrency(o.total)}</span>
+                      <span>${formatCurrency(o.total)}</span>
                     </div>
                   ))}
                 </div>
                 <div className="border-t border-outline-variant/30 pt-2 mt-2 space-y-1 text-sm">
                   <div className="flex justify-between font-bold text-base">
                     <span>{t('total')}</span>
-                    <span className="text-primary">฿{formatCurrency(grandTotal)}</span>
+                    <span className="text-primary">${formatCurrency(grandTotal)}</span>
                   </div>
                 </div>
               </div>
@@ -755,7 +755,7 @@ function CreditNoteModal({
                     {locale === 'th' ? l.item.nameTh : l.item.nameEn}
                   </p>
                   <p className="text-[11px] text-on-surface-variant">
-                    {locale === 'th' ? 'ในบิล' : 'Invoiced'}: {l.item.quantity} {l.item.unit} · ฿{formatCurrency(l.item.unitPrice)}/{l.item.unit || (locale === 'th' ? 'หน่วย' : 'unit')}
+                    {locale === 'th' ? 'ในบิล' : 'Invoiced'}: {l.item.quantity} {l.item.unit} · ${formatCurrency(l.item.unitPrice)}/{l.item.unit || (locale === 'th' ? 'หน่วย' : 'unit')}
                   </p>
                 </div>
                 <input
@@ -768,7 +768,7 @@ function CreditNoteModal({
                   className="w-16 px-2 py-1.5 rounded-lg border border-outline-variant/60 bg-surface text-sm text-center focus:outline-none focus:ring-2 focus:ring-primary/30"
                 />
                 <span className="w-20 text-right text-sm font-medium text-on-surface tabular-nums">
-                  ฿{formatCurrency(l.lineTotal)}
+                  ${formatCurrency(l.lineTotal)}
                 </span>
               </div>
             ))}
@@ -791,16 +791,16 @@ function CreditNoteModal({
           <div className="rounded-lg bg-surface-container-low p-3 text-sm space-y-1">
             <div className="flex justify-between">
               <span className="text-on-surface-variant">{locale === 'th' ? 'ยอดเครดิตรวม' : 'Total credit'}</span>
-              <span className="font-bold text-on-surface">฿{formatCurrency(amount)}</span>
+              <span className="font-bold text-on-surface">${formatCurrency(amount)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-on-surface-variant">{locale === 'th' ? 'หักยอดค้างในบิลนี้' : 'Reduces this invoice'}</span>
-              <span className="font-semibold text-emerald-700">−฿{formatCurrency(appliedToInvoice)}</span>
+              <span className="font-semibold text-emerald-700">−${formatCurrency(appliedToInvoice)}</span>
             </div>
             {carriedForward > 0 && (
               <div className="flex justify-between">
                 <span className="text-on-surface-variant">{locale === 'th' ? 'เครดิตยกยอดให้สาขา' : 'Carried forward to branch'}</span>
-                <span className="font-semibold text-amber-700">฿{formatCurrency(carriedForward)}</span>
+                <span className="font-semibold text-amber-700">${formatCurrency(carriedForward)}</span>
               </div>
             )}
           </div>
@@ -903,15 +903,15 @@ function InvoiceDetail({
           <div className="grid grid-cols-3 gap-3">
             <div className="bg-surface-container-low rounded-lg p-3 text-center">
               <p className="text-[10px] uppercase tracking-wider text-on-surface-variant">{t('total')}</p>
-              <p className="font-bold text-on-surface mt-0.5">฿{formatCurrency(invoice.total)}</p>
+              <p className="font-bold text-on-surface mt-0.5">${formatCurrency(invoice.total)}</p>
             </div>
             <div className="bg-green-50 rounded-lg p-3 text-center">
               <p className="text-[10px] uppercase tracking-wider text-green-600">{t('amount_paid_label')}</p>
-              <p className="font-bold text-green-700 mt-0.5">฿{formatCurrency(invoice.amountPaid)}</p>
+              <p className="font-bold text-green-700 mt-0.5">${formatCurrency(invoice.amountPaid)}</p>
             </div>
             <div className="bg-red-50 rounded-lg p-3 text-center">
               <p className="text-[10px] uppercase tracking-wider text-red-600">{t('amount_due')}</p>
-              <p className="font-bold text-red-700 mt-0.5">฿{formatCurrency(invoice.amountDue)}</p>
+              <p className="font-bold text-red-700 mt-0.5">${formatCurrency(invoice.amountDue)}</p>
             </div>
           </div>
 
@@ -921,7 +921,7 @@ function InvoiceDetail({
                 <span className="material-symbols-outlined text-[16px]">receipt_long</span>
                 {locale === 'th' ? 'เครดิตคืนแล้ว' : 'Credited'}
               </span>
-              <span className="font-bold text-amber-800">−฿{formatCurrency(totalCredited)}</span>
+              <span className="font-bold text-amber-800">−${formatCurrency(totalCredited)}</span>
             </div>
           )}
 
@@ -964,14 +964,14 @@ function InvoiceDetail({
                         {locale === 'th' ? item.nameTh : item.nameEn}
                       </td>
                       <td className="text-center px-3 py-2">{item.quantity} {item.unit}</td>
-                      <td className="text-right px-3 py-2 font-medium">฿{formatCurrency(item.total)}</td>
+                      <td className="text-right px-3 py-2 font-medium">${formatCurrency(item.total)}</td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
                   <tr className="border-t border-outline-variant">
                     <td colSpan={2} className="text-right px-3 py-2 font-bold">{t('total')}</td>
-                    <td className="text-right px-3 py-2 font-bold text-primary">฿{formatCurrency(invoice.total)}</td>
+                    <td className="text-right px-3 py-2 font-bold text-primary">${formatCurrency(invoice.total)}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -998,7 +998,7 @@ function InvoiceDetail({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm text-on-surface">฿{formatCurrency(p.amount)}</span>
+                        <span className="font-semibold text-sm text-on-surface">${formatCurrency(p.amount)}</span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
                           {methodLabels[p.method] ?? p.method}
                         </span>
@@ -1036,7 +1036,7 @@ function InvoiceDetail({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm text-on-surface">฿{formatCurrency(c.amount)}</span>
+                        <span className="font-semibold text-sm text-on-surface">${formatCurrency(c.amount)}</span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
                           {c.creditNoteNumber}
                         </span>
@@ -1044,7 +1044,7 @@ function InvoiceDetail({
                       <p className="text-xs text-on-surface-variant truncate">
                         {c.reason}
                         {c.carriedForward > 0
-                          ? ` · ${locale === 'th' ? 'ยกยอด' : 'carried'} ฿${formatCurrency(c.carriedForward)}`
+                          ? ` · ${locale === 'th' ? 'ยกยอด' : 'carried'} $${formatCurrency(c.carriedForward)}`
                           : ''}
                         {c.createdByName ? ` · ${c.createdByName}` : ''}
                       </p>
@@ -1222,7 +1222,7 @@ export default function InvoicesPage() {
       return `<tr>
         <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;">${name}</td>
         <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:center;">${item.quantity} ${item.unit}</td>
-        <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:right;">฿${formatCurrency(item.total)}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:right;">$${formatCurrency(item.total)}</td>
       </tr>`;
     }).join('');
 
@@ -1246,8 +1246,8 @@ export default function InvoicesPage() {
     const paidSection = invoice.amountPaid > 0
       ? `<div style="margin-top:12px;padding:10px 14px;background:#f0f9ff;border-radius:6px;border:1px solid #bae6fd;">
           <table style="width:100%;font-size:12px;border-collapse:collapse;">
-            <tr><td style="color:#555;">${locale === 'th' ? 'ยอดชำระแล้ว' : 'Amount Paid'}</td><td style="text-align:right;font-weight:600;color:#0369a1;">฿${formatCurrency(invoice.amountPaid)}</td></tr>
-            <tr><td style="color:#555;font-weight:700;">${locale === 'th' ? 'ยอดค้างชำระ' : 'Amount Due'}</td><td style="text-align:right;font-weight:700;font-size:14px;color:#dc2626;">฿${formatCurrency(invoice.amountDue)}</td></tr>
+            <tr><td style="color:#555;">${locale === 'th' ? 'ยอดชำระแล้ว' : 'Amount Paid'}</td><td style="text-align:right;font-weight:600;color:#0369a1;">$${formatCurrency(invoice.amountPaid)}</td></tr>
+            <tr><td style="color:#555;font-weight:700;">${locale === 'th' ? 'ยอดค้างชำระ' : 'Amount Due'}</td><td style="text-align:right;font-weight:700;font-size:14px;color:#dc2626;">$${formatCurrency(invoice.amountDue)}</td></tr>
           </table>
         </div>`
       : '';
@@ -1320,7 +1320,7 @@ export default function InvoicesPage() {
         <tfoot>
           <tr class="total-row">
             <td colspan="2" style="text-align:right">${locale === 'th' ? 'รวมทั้งสิ้น' : 'Grand Total'}</td>
-            <td style="text-align:right;color:#00342b;">฿${formatCurrency(invoice.total)}</td>
+            <td style="text-align:right;color:#00342b;">$${formatCurrency(invoice.total)}</td>
           </tr>
         </tfoot>
       </table>
@@ -1359,21 +1359,21 @@ export default function InvoicesPage() {
             <span className="material-symbols-outlined text-red-500 text-lg">warning</span>
             <span className="text-xs font-medium text-on-surface-variant">{t('total_outstanding')}</span>
           </div>
-          <p className="font-headline font-bold text-xl text-red-600">฿{formatCurrency(stats.outstanding)}</p>
+          <p className="font-headline font-bold text-xl text-red-600">${formatCurrency(stats.outstanding)}</p>
         </div>
         <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant">
           <div className="flex items-center gap-2 mb-1">
             <span className="material-symbols-outlined text-orange-500 text-lg">schedule</span>
             <span className="text-xs font-medium text-on-surface-variant">{t('total_overdue')}</span>
           </div>
-          <p className="font-headline font-bold text-xl text-orange-600">฿{formatCurrency(stats.overdue)}</p>
+          <p className="font-headline font-bold text-xl text-orange-600">${formatCurrency(stats.overdue)}</p>
         </div>
         <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant">
           <div className="flex items-center gap-2 mb-1">
             <span className="material-symbols-outlined text-green-500 text-lg">check_circle</span>
             <span className="text-xs font-medium text-on-surface-variant">{t('paid_this_month')}</span>
           </div>
-          <p className="font-headline font-bold text-xl text-green-600">฿{formatCurrency(stats.paidMonth)}</p>
+          <p className="font-headline font-bold text-xl text-green-600">${formatCurrency(stats.paidMonth)}</p>
         </div>
       </div>
 
@@ -1449,7 +1449,7 @@ export default function InvoicesPage() {
           {(filterFromDate || filterToDate) && (
             <span className="ml-auto text-xs text-on-surface-variant">
               {locale === 'th' ? 'ยอดในช่วงนี้' : 'Total in range'}:{' '}
-              <span className="font-bold text-primary">฿{formatCurrency(stats.rangeTotal)}</span>
+              <span className="font-bold text-primary">${formatCurrency(stats.rangeTotal)}</span>
               {' · '}
               <span className="font-semibold">{invoices.length}</span>{' '}
               {locale === 'th' ? 'ใบ' : 'invoices'}
@@ -1507,7 +1507,7 @@ export default function InvoicesPage() {
                       <span className="font-bold text-sm text-on-surface">{inv.invoiceNumber}</span>
                       <StatusBadge status={inv.status} t={t} />
                     </div>
-                    <span className="font-headline font-bold text-primary">฿{formatCurrency(inv.total)}</span>
+                    <span className="font-headline font-bold text-primary">${formatCurrency(inv.total)}</span>
                   </div>
                   <div className="flex items-center justify-between pl-6">
                     <div className="flex items-center gap-3 text-xs text-on-surface-variant flex-wrap">
@@ -1523,7 +1523,7 @@ export default function InvoicesPage() {
                     </div>
                     {(inv.status === 'unpaid' || inv.status === 'partial') && (
                       <span className="text-xs text-red-500 font-medium">
-                        {t('amount_due')}: ฿{formatCurrency(inv.amountDue)}
+                        {t('amount_due')}: ${formatCurrency(inv.amountDue)}
                       </span>
                     )}
                   </div>
@@ -1541,7 +1541,7 @@ export default function InvoicesPage() {
                                 {orderNum}
                               </span>
                               <span className="text-on-surface-variant">
-                                {items.length} {locale === 'th' ? 'รายการ' : 'items'} · ฿{formatCurrency(groupTotal)}
+                                {items.length} {locale === 'th' ? 'รายการ' : 'items'} · ${formatCurrency(groupTotal)}
                               </span>
                             </div>
                             <table className="w-full text-sm">
@@ -1558,7 +1558,7 @@ export default function InvoicesPage() {
                                       {item.quantity} {item.unit}
                                     </td>
                                     <td className="px-3 py-1.5 font-medium text-on-surface text-right whitespace-nowrap">
-                                      ฿{formatCurrency(item.total)}
+                                      ${formatCurrency(item.total)}
                                     </td>
                                   </tr>
                                 ))}
@@ -1572,7 +1572,7 @@ export default function InvoicesPage() {
                     {/* Totals strip — no VAT/GST line */}
                     <div className="flex items-center justify-end mt-3 text-xs">
                       <span className="font-bold text-on-surface">
-                        {t('total')} ฿{formatCurrency(inv.total)}
+                        {t('total')} ${formatCurrency(inv.total)}
                       </span>
                     </div>
 

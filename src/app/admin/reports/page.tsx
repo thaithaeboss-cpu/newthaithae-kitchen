@@ -245,16 +245,16 @@ export default function ReportsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{t('total_revenue')}</p>
-              <p className="text-2xl font-bold text-on-surface mt-1">฿{totalRevenue.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-on-surface mt-1">${totalRevenue.toLocaleString()}</p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{locale === 'th' ? 'ค่าใช้จ่าย' : 'Expenses'}</p>
-              <p className="text-2xl font-bold text-error mt-1">฿{totalExpenses.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-error mt-1">${totalExpenses.toLocaleString()}</p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{locale === 'th' ? 'กำไรสุทธิ' : 'Net Profit'}</p>
               <p className={`text-2xl font-bold mt-1 ${netProfit >= 0 ? 'text-green-600' : 'text-error'}`}>
-                ฿{netProfit.toLocaleString()}
+                ${netProfit.toLocaleString()}
               </p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
@@ -263,7 +263,7 @@ export default function ReportsPage() {
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{t('average_order')}</p>
-              <p className="text-2xl font-bold text-on-surface mt-1">฿{avgOrderValue.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-on-surface mt-1">${avgOrderValue.toLocaleString()}</p>
             </div>
           </div>
 
@@ -277,7 +277,7 @@ export default function ReportsPage() {
                 {monthlyRevEntries.map(([month, rev]) => (
                   <div key={month} className="flex-1 flex flex-col items-center gap-2">
                     <span className="text-xs text-on-surface-variant font-medium">
-                      ฿{(rev / 1000).toFixed(0)}k
+                      ${(rev / 1000).toFixed(0)}k
                     </span>
                     <div
                       className="w-full bg-primary rounded-t-md"
@@ -305,7 +305,7 @@ export default function ReportsPage() {
                         {p.name}
                       </span>
                       <span className="font-medium text-on-surface whitespace-nowrap">
-                        ฿{p.revenue.toLocaleString()}
+                        ${p.revenue.toLocaleString()}
                       </span>
                     </div>
                     <div className="w-full h-2 bg-surface-container-high rounded-full">
@@ -326,7 +326,7 @@ export default function ReportsPage() {
                   <div key={c.key}>
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-on-surface-variant">{c.label}</span>
-                      <span className="font-medium text-on-surface">฿{c.value.toLocaleString()}</span>
+                      <span className="font-medium text-on-surface">${c.value.toLocaleString()}</span>
                     </div>
                     <div className="w-full h-2 bg-surface-container-high rounded-full">
                       <div
@@ -352,7 +352,7 @@ export default function ReportsPage() {
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{t('stock_value')}</p>
-              <p className="text-2xl font-bold text-on-surface mt-1">฿{totalStockValue.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-on-surface mt-1">${totalStockValue.toLocaleString()}</p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{t('low_stock_count')}</p>
@@ -381,7 +381,7 @@ export default function ReportsPage() {
                       </div>
                     </div>
                     <span className="text-sm font-medium text-on-surface w-28 text-right">
-                      ฿{catValue.toLocaleString()}
+                      ${catValue.toLocaleString()}
                     </span>
                   </div>
                 );
@@ -441,7 +441,7 @@ export default function ReportsPage() {
                       {b.name}
                     </span>
                     <span className="font-medium text-on-surface">
-                      ฿{b.revenue.toLocaleString()} ({b.orders} orders)
+                      ${b.revenue.toLocaleString()} ({b.orders} orders)
                     </span>
                   </div>
                   <div className="w-full h-4 bg-surface-container-high rounded-full">
@@ -483,10 +483,10 @@ export default function ReportsPage() {
                         </td>
                         <td className="px-4 py-3 text-right text-on-surface">{b.orders}</td>
                         <td className="px-4 py-3 text-right font-medium text-on-surface">
-                          ฿{b.revenue.toLocaleString()}
+                          ${b.revenue.toLocaleString()}
                         </td>
                         <td className="px-4 py-3 text-right text-on-surface-variant">
-                          ฿{avg.toLocaleString()}
+                          ${avg.toLocaleString()}
                         </td>
                         <td className="px-4 py-3 text-right text-on-surface-variant">{pct}%</td>
                       </tr>
@@ -513,7 +513,7 @@ export default function ReportsPage() {
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{t('total_outstanding')}</p>
-              <p className="text-2xl font-bold text-amber-600 mt-1">฿{totalOutstanding.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-amber-600 mt-1">${totalOutstanding.toLocaleString()}</p>
             </div>
           </div>
 
@@ -532,7 +532,7 @@ export default function ReportsPage() {
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-on-surface-variant">{name}</span>
                       <span className="font-medium text-on-surface">
-                        ฿{balance.toLocaleString()} / ฿{limit.toLocaleString()} ({pct}%)
+                        ${balance.toLocaleString()} / ${limit.toLocaleString()} ({pct}%)
                       </span>
                     </div>
                     <div className="w-full h-2.5 bg-surface-container-high rounded-full">
@@ -555,7 +555,7 @@ export default function ReportsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{locale === 'th' ? 'ค่าใช้จ่ายรวม' : 'Total Expenses'}</p>
-              <p className="text-2xl font-bold text-error mt-1">฿{totalExpenses.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-error mt-1">${totalExpenses.toLocaleString()}</p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{locale === 'th' ? 'จำนวนรายการ' : 'Entries'}</p>
@@ -563,7 +563,7 @@ export default function ReportsPage() {
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <p className="text-sm text-on-surface-variant">{locale === 'th' ? 'GST เคลมได้' : 'GST Claimable'}</p>
-              <p className="text-2xl font-bold text-on-surface mt-1">฿{totalGstClaimable.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+              <p className="text-2xl font-bold text-on-surface mt-1">${totalGstClaimable.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
             </div>
           </div>
 
@@ -578,7 +578,7 @@ export default function ReportsPage() {
               <div className="flex items-end gap-4 h-48">
                 {monthlyExpEntries.map(([month, amt]) => (
                   <div key={month} className="flex-1 flex flex-col items-center gap-2">
-                    <span className="text-xs text-on-surface-variant font-medium">฿{(amt / 1000).toFixed(1)}k</span>
+                    <span className="text-xs text-on-surface-variant font-medium">${(amt / 1000).toFixed(1)}k</span>
                     <div
                       className="w-full bg-error rounded-t-md"
                       style={{ height: `${(amt / maxMonthlyExp) * 140}px` }}
@@ -607,7 +607,7 @@ export default function ReportsPage() {
                       <div className="flex justify-between text-sm mb-1">
                         <span className="text-on-surface-variant">{label}</span>
                         <span className="font-medium text-on-surface">
-                          ฿{total.toLocaleString()} ({pct.toFixed(1)}%)
+                          ${total.toLocaleString()} ({pct.toFixed(1)}%)
                         </span>
                       </div>
                       <div className="w-full h-2 bg-surface-container-high rounded-full">
@@ -654,10 +654,10 @@ export default function ReportsPage() {
                       <td className="px-4 py-3 text-on-surface">{e.description || '—'}</td>
                       <td className="px-4 py-3 text-on-surface-variant">{e.paidTo || '—'}</td>
                       <td className="px-4 py-3 text-right font-medium text-on-surface">
-                        ฿{e.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                        ${e.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </td>
                       <td className="px-4 py-3 text-right text-on-surface-variant">
-                        {e.gstAmount ? `฿${e.gstAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}` : '—'}
+                        {e.gstAmount ? `$${e.gstAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}` : '—'}
                       </td>
                     </tr>
                   ))}

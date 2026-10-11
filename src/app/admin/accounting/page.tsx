@@ -296,7 +296,7 @@ export default function AccountingPage() {
                 </div>
                 <span className="text-sm text-on-surface-variant">{t('revenue')}</span>
               </div>
-              <p className="text-2xl font-bold text-green-700">฿{totalRevenue.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-green-700">${totalRevenue.toLocaleString()}</p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <div className="flex items-center gap-3 mb-3">
@@ -305,7 +305,7 @@ export default function AccountingPage() {
                 </div>
                 <span className="text-sm text-on-surface-variant">{t('expenses')}</span>
               </div>
-              <p className="text-2xl font-bold text-red-700">฿{totalExpenses.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-red-700">${totalExpenses.toLocaleString()}</p>
             </div>
             <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
               <div className="flex items-center gap-3 mb-3">
@@ -314,7 +314,7 @@ export default function AccountingPage() {
                 </div>
                 <span className="text-sm text-on-surface-variant">{t('net_profit')}</span>
               </div>
-              <p className="text-2xl font-bold text-blue-700">฿{netProfit.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-blue-700">${netProfit.toLocaleString()}</p>
             </div>
           </>
         )}
@@ -352,7 +352,7 @@ export default function AccountingPage() {
                 <div key={b.name}>
                   <div className="flex justify-between text-sm mb-1">
                     <span className="text-on-surface-variant truncate mr-2">{b.name}</span>
-                    <span className="font-medium text-on-surface whitespace-nowrap">฿{b.total.toLocaleString()}</span>
+                    <span className="font-medium text-on-surface whitespace-nowrap">${b.total.toLocaleString()}</span>
                   </div>
                   <div className="w-full h-2 bg-surface-container-high rounded-full">
                     <div
@@ -383,7 +383,7 @@ export default function AccountingPage() {
                   <div key={c.label}>
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-on-surface-variant">{c.label}</span>
-                      <span className="font-medium text-on-surface">฿{c.amount.toLocaleString()}</span>
+                      <span className="font-medium text-on-surface">${c.amount.toLocaleString()}</span>
                     </div>
                     <div className="w-full h-2 bg-surface-container-high rounded-full">
                       <div
@@ -429,7 +429,7 @@ export default function AccountingPage() {
                         <td className="px-4 py-3 text-on-surface">{e.description}</td>
                         <td className="px-4 py-3 font-mono text-xs text-on-surface-variant">{e.reference}</td>
                         <td className={`px-4 py-3 text-right font-medium ${e.type === 'expense' ? 'text-red-600' : 'text-green-700'}`}>
-                          {e.type === 'expense' ? '-' : ''}฿{e.amount.toLocaleString()}
+                          {e.type === 'expense' ? '-' : ''}${e.amount.toLocaleString()}
                         </td>
                         <td className="px-4 py-3 text-center">{statusBadge(e.paymentStatus)}</td>
                       </tr>
@@ -473,7 +473,7 @@ export default function AccountingPage() {
                         <td className="px-4 py-3 font-mono font-medium text-on-surface">{inv.reference}</td>
                         <td className="px-4 py-3 text-on-surface">{inv.description}</td>
                         <td className="px-4 py-3 text-right font-medium text-on-surface">
-                          ฿{inv.amount.toLocaleString()}
+                          ${inv.amount.toLocaleString()}
                         </td>
                         <td className="px-4 py-3 text-on-surface-variant">{entryDate(entry)}</td>
                         <td className="px-4 py-3 text-center">{statusBadge(status)}</td>
@@ -526,17 +526,17 @@ export default function AccountingPage() {
                     <tr key={f.month} className="hover:bg-surface-container-low transition-colors">
                       <td className="px-4 py-3 font-medium text-on-surface">{f.monthLabel}</td>
                       <td className="px-4 py-3 text-right text-green-700 font-medium">
-                        ฿{f.revenue.toLocaleString()}
+                        ${f.revenue.toLocaleString()}
                       </td>
                       <td className="px-4 py-3 text-right text-red-600 font-medium">
-                        ฿{f.expenses.toLocaleString()}
+                        ${f.expenses.toLocaleString()}
                       </td>
                       <td className={`px-4 py-3 text-right font-bold ${f.profit >= 0 ? 'text-blue-700' : 'text-red-600'}`}>
-                        ฿{f.profit.toLocaleString()}
+                        ${f.profit.toLocaleString()}
                       </td>
                       <td className="px-4 py-3 text-right text-on-surface">{f.orderCount}</td>
                       <td className="px-4 py-3 text-right text-on-surface-variant">
-                        ฿{f.averageOrderValue.toLocaleString()}
+                        ${f.averageOrderValue.toLocaleString()}
                       </td>
                     </tr>
                   ))}
@@ -545,13 +545,13 @@ export default function AccountingPage() {
                   <tr className="bg-surface-container font-bold">
                     <td className="px-4 py-3 text-on-surface">{t('total_all')}</td>
                     <td className="px-4 py-3 text-right text-green-700">
-                      ฿{financialSummary.reduce((s, f) => s + f.revenue, 0).toLocaleString()}
+                      ${financialSummary.reduce((s, f) => s + f.revenue, 0).toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-right text-red-600">
-                      ฿{financialSummary.reduce((s, f) => s + f.expenses, 0).toLocaleString()}
+                      ${financialSummary.reduce((s, f) => s + f.expenses, 0).toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-right text-blue-700">
-                      ฿{financialSummary.reduce((s, f) => s + f.profit, 0).toLocaleString()}
+                      ${financialSummary.reduce((s, f) => s + f.profit, 0).toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-right text-on-surface">
                       {financialSummary.reduce((s, f) => s + f.orderCount, 0)}

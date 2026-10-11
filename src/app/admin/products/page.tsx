@@ -306,10 +306,10 @@ export default function ProductsPage() {
                   </td>
                   <td className="px-4 py-3 text-on-surface-variant">{getCategoryName(p.category)}</td>
                   <td className="px-4 py-3 text-right font-medium text-on-surface">
-                    ฿{p.price.toLocaleString()}
+                    ${p.price.toLocaleString()}
                     {p.priceExternal !== undefined && (
                       <span className="block text-[10px] font-normal text-amber-700">
-                        {locale === 'th' ? 'นอก' : 'Ext'}: ฿{p.priceExternal.toLocaleString()}
+                        {locale === 'th' ? 'นอก' : 'Ext'}: ${p.priceExternal.toLocaleString()}
                       </span>
                     )}
                   </td>
@@ -401,10 +401,10 @@ export default function ProductsPage() {
               </div>
               <div>
                 <p className="text-on-surface-variant">{t('price')}</p>
-                <p className="font-medium text-on-surface">฿{p.price.toLocaleString()}</p>
+                <p className="font-medium text-on-surface">${p.price.toLocaleString()}</p>
                 {p.priceExternal !== undefined && (
                   <p className="text-[10px] text-amber-700">
-                    {locale === 'th' ? 'นอก' : 'Ext'}: ฿{p.priceExternal.toLocaleString()}
+                    {locale === 'th' ? 'นอก' : 'Ext'}: ${p.priceExternal.toLocaleString()}
                   </p>
                 )}
               </div>
@@ -510,7 +510,7 @@ export default function ProductsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-on-surface mb-1">
-                    {locale === 'th' ? 'ราคาลูกค้าใน (บาท)' : 'Internal price (THB)'}
+                    {locale === 'th' ? 'ราคาลูกค้าใน (AUD)' : 'Internal price (AUD)'}
                   </label>
                   <input
                     type="number"
@@ -521,7 +521,7 @@ export default function ProductsPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-on-surface mb-1">
-                    {locale === 'th' ? 'ราคาลูกค้านอก (บาท)' : 'External price (THB)'}
+                    {locale === 'th' ? 'ราคาลูกค้านอก (AUD)' : 'External price (AUD)'}
                   </label>
                   <input
                     type="number"

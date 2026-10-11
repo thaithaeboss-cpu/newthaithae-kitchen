@@ -361,7 +361,7 @@ export default function ExpensesPage() {
                   {catLabel(cat)}
                 </div>
                 <p className="text-lg font-bold font-headline text-on-surface">
-                  ฿{total.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
+                  ${total.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
                 </p>
               </div>
             );
@@ -378,11 +378,11 @@ export default function ExpensesPage() {
         </span>
         <div className="text-right">
           <div className="text-xl font-bold font-headline text-primary">
-            ฿{totalFiltered.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
+            ${totalFiltered.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
           </div>
           {totalGstFiltered > 0 && (
             <div className="text-[11px] text-on-surface-variant">
-              {locale === 'th' ? 'GST รวม' : 'GST included'}: ฿{totalGstFiltered.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
+              {locale === 'th' ? 'GST รวม' : 'GST included'}: ${totalGstFiltered.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
             </div>
           )}
         </div>
@@ -427,18 +427,18 @@ export default function ExpensesPage() {
                 </div>
                 <div className="text-right">
                   <p className="font-bold text-on-surface font-headline">
-                    ฿{expense.amount.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
+                    ${expense.amount.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
                   </p>
                   {expense.category === 'salary' && (expense.transferAmount != null || expense.cashAmount != null) && (
                     <p className="text-[10px] text-on-surface-variant mt-0.5">
-                      {locale === 'th' ? 'โอน' : 'Transfer'} ฿{(expense.transferAmount ?? 0).toLocaleString('en-AU')}
+                      {locale === 'th' ? 'โอน' : 'Transfer'} ${(expense.transferAmount ?? 0).toLocaleString('en-AU')}
                       {' / '}
-                      {locale === 'th' ? 'สด' : 'Cash'} ฿{(expense.cashAmount ?? 0).toLocaleString('en-AU')}
+                      {locale === 'th' ? 'สด' : 'Cash'} ${(expense.cashAmount ?? 0).toLocaleString('en-AU')}
                     </p>
                   )}
                   {expense.category === 'ingredient' && expense.gstAmount != null && expense.gstAmount > 0 && (
                     <p className="text-[10px] text-on-surface-variant mt-0.5">
-                      GST ฿{expense.gstAmount.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
+                      GST ${expense.gstAmount.toLocaleString('en-AU', { minimumFractionDigits: 2 })}
                     </p>
                   )}
                 </div>
@@ -615,7 +615,7 @@ export default function ExpensesPage() {
             {/* Total amount (always required) */}
             <div>
               <label className="text-xs text-on-surface-variant mb-1 block">
-                {locale === 'th' ? 'ยอดทั้งหมด (฿)' : 'Total (฿)'}
+                {locale === 'th' ? 'ยอดทั้งหมด ($)' : 'Total ($)'}
                 {form.category === 'ingredient' && (
                   <span className="ml-1 text-on-surface-variant">
                     {locale === 'th' ? '— รวม GST แล้ว' : '— GST inclusive'}
@@ -638,7 +638,7 @@ export default function ExpensesPage() {
               <div className="space-y-3">
                 <div>
                   <label className="text-xs text-on-surface-variant mb-1 block">
-                    {locale === 'th' ? 'ยอดโอน (฿)' : 'Transfer (฿)'}
+                    {locale === 'th' ? 'ยอดโอน ($)' : 'Transfer ($)'}
                   </label>
                   <input
                     type="number"
@@ -655,7 +655,7 @@ export default function ExpensesPage() {
                     {locale === 'th' ? 'ยอดเงินสด (อัตโนมัติ)' : 'Cash (auto)'}
                   </span>
                   <span className="text-base font-bold font-headline text-primary">
-                    ฿{(calcCash ?? 0).toLocaleString('en-AU', { minimumFractionDigits: 2 })}
+                    ${(calcCash ?? 0).toLocaleString('en-AU', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
               </div>
@@ -665,7 +665,7 @@ export default function ExpensesPage() {
             {form.category === 'ingredient' && (
               <div>
                 <label className="text-xs text-on-surface-variant mb-1 block">
-                  {locale === 'th' ? 'GST (฿) — สำหรับเคลมภาษี' : 'GST (฿) — for tax claim'}
+                  {locale === 'th' ? 'GST ($) — สำหรับเคลมภาษี' : 'GST ($) — for tax claim'}
                 </label>
                 <input
                   type="number"

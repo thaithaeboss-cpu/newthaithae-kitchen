@@ -65,7 +65,7 @@ export default function OrdersPage() {
       return `<tr>
         <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;">${name}</td>
         <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:center;">${item.quantity} ${item.unit}</td>
-        <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:right;">฿${formatCurrency(item.total)}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;text-align:right;">$${formatCurrency(item.total)}</td>
       </tr>`;
     }).join('');
 
@@ -161,7 +161,7 @@ export default function OrdersPage() {
         <tfoot>
           <tr class="total-row">
             <td colspan="2" style="text-align:right">${locale === 'th' ? 'รวมทั้งสิ้น' : 'Grand Total'}</td>
-            <td style="text-align:right;color:#00342b;">฿${formatCurrency(order.total)}</td>
+            <td style="text-align:right;color:#00342b;">$${formatCurrency(order.total)}</td>
           </tr>
         </tfoot>
       </table>
@@ -248,7 +248,7 @@ export default function OrdersPage() {
           {locale === 'th' ? 'พิมพ์เมื่อ: ' : 'Printed: '}
           {new Date().toLocaleString(locale === 'th' ? 'th-TH' : 'en-AU')}
           {' · '}{filtered.length} {locale === 'th' ? 'รายการ' : 'orders'}
-          {' · '}฿{filtered.reduce((s, o) => s + o.total, 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}
+          {' · '}${filtered.reduce((s, o) => s + o.total, 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}
         </p>
       </div>
 
@@ -318,7 +318,7 @@ export default function OrdersPage() {
       {!loading && (
         <div className="flex items-center gap-4 text-sm text-on-surface-variant">
           <span>{t('total_x_items').replace('{count}', String(filtered.length))}</span>
-          <span>{t('total_sum')} ฿{filtered.reduce((s, o) => s + o.total, 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</span>
+          <span>{t('total_sum')} ${filtered.reduce((s, o) => s + o.total, 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</span>
         </div>
       )}
 
@@ -395,7 +395,7 @@ export default function OrdersPage() {
                       <td className="px-4 py-3 text-on-surface">{o.branchName}</td>
                       <td className="px-4 py-3 text-center text-on-surface-variant">{o.items.length}</td>
                       <td className="px-4 py-3 text-right font-medium text-on-surface">
-                        ฿{o.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}
+                        ${o.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}
                       </td>
                       <td className="px-4 py-3 text-on-surface-variant whitespace-nowrap">
                         {new Date(createdAtStr).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-US', {
@@ -447,7 +447,7 @@ export default function OrdersPage() {
                                     <div key={idx} className="flex justify-between text-sm p-2 bg-surface-container-lowest rounded-lg">
                                       <span className="text-on-surface">{displayName}</span>
                                       <span className="text-on-surface-variant">
-                                        {item.quantity} {item.unit} x ฿{item.unitPrice} = <span className="font-medium text-on-surface">฿{item.total.toLocaleString()}</span>
+                                        {item.quantity} {item.unit} x ${item.unitPrice} = <span className="font-medium text-on-surface">${item.total.toLocaleString()}</span>
                                       </span>
                                     </div>
                                   );
@@ -457,15 +457,15 @@ export default function OrdersPage() {
                             <div className="space-y-2 text-sm">
                               <div className="flex justify-between">
                                 <span className="text-on-surface-variant">{t('subtotal_before_vat')}</span>
-                                <span className="text-on-surface">฿{o.subtotal.toLocaleString()}</span>
+                                <span className="text-on-surface">${o.subtotal.toLocaleString()}</span>
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-on-surface-variant">{t('vat_7')}</span>
-                                <span className="text-on-surface">฿{o.vat.toLocaleString()}</span>
+                                <span className="text-on-surface">${o.vat.toLocaleString()}</span>
                               </div>
                               <div className="flex justify-between font-bold pt-2 border-t border-outline-variant/20">
                                 <span className="text-on-surface">{t('grand_total')}</span>
-                                <span className="text-primary">฿{o.total.toLocaleString()}</span>
+                                <span className="text-primary">${o.total.toLocaleString()}</span>
                               </div>
                               {o.notes && (
                                 <div className="mt-2 p-2 bg-amber-50 rounded-lg text-xs text-amber-800">

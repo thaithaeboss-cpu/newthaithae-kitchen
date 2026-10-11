@@ -293,7 +293,7 @@ export default function DeliveryPage() {
                         {locale === 'th' ? 'ยอดรวม' : 'Total'}
                       </p>
                       <p className="font-semibold text-on-surface">
-                        ฿{formatCurrency(order.total)}
+                        ${formatCurrency(order.total)}
                       </p>
                     </div>
                   </div>

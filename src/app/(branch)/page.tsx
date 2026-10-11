@@ -506,7 +506,7 @@ export default function BranchDashboard() {
                 <p className="text-sm font-bold text-white">
                   {locale === 'th' ? item.nameTh : item.nameEn}
                 </p>
-                <p className="text-xs text-white/70 mt-0.5">฿{effectivePrice(item, customerType).toLocaleString()}</p>
+                <p className="text-xs text-white/70 mt-0.5">${effectivePrice(item, customerType).toLocaleString()}</p>
               </div>
             </div>
           ))}

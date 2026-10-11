@@ -122,7 +122,7 @@ export default function PublicMenuPage() {
                 </div>
                 <div className="text-right shrink-0 ml-4">
                   <p className="text-lg font-bold text-[#1a3a2a]">
-                    ฿{p.price.toLocaleString()}
+                    ${p.price.toLocaleString()}
                   </p>
                   <p className="text-xs text-gray-400">/ {p.unitTh || p.unit}</p>
                 </div>

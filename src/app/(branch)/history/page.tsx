@@ -321,7 +321,7 @@ export default function HistoryPage() {
                       {order.items.length} {t('items')}
                     </p>
                     <p className="font-headline font-bold text-lg text-on-surface">
-                      ฿{formatCurrency(order.total)}
+                      ${formatCurrency(order.total)}
                     </p>
                   </div>
 
@@ -360,10 +360,10 @@ export default function HistoryPage() {
                                 {item.quantity} {item.unit}
                               </td>
                               <td className="py-2.5 text-right text-on-surface-variant">
-                                ฿{formatCurrency(item.unitPrice)}
+                                ${formatCurrency(item.unitPrice)}
                               </td>
                               <td className="py-2.5 text-right font-medium text-on-surface">
-                                ฿{formatCurrency(item.total)}
+                                ${formatCurrency(item.total)}
                               </td>
                             </tr>
                           ))}
@@ -374,7 +374,7 @@ export default function HistoryPage() {
                               {t('product_subtotal')}
                             </td>
                             <td className="py-2 text-right font-medium text-on-surface">
-                              ฿{formatCurrency(order.subtotal)}
+                              ${formatCurrency(order.subtotal)}
                             </td>
                           </tr>
                           <tr className="border-t border-outline-variant/50">
@@ -382,7 +382,7 @@ export default function HistoryPage() {
                               {t('grand_total')}
                             </td>
                             <td className="py-2 text-right font-headline font-bold text-on-surface">
-                              ฿{formatCurrency(order.total)}
+                              ${formatCurrency(order.total)}
                             </td>
                           </tr>
                         </tfoot>
