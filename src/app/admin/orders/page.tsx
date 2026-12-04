@@ -330,7 +330,7 @@ export default function OrdersPage() {
               <tr className="bg-surface-container-high text-on-surface-variant">
                 <th className="text-left px-4 py-3 font-semibold">{t('order_number')}</th>
                 <th className="text-left px-4 py-3 font-semibold">{t('branch_col')}</th>
-                <th className="text-center px-4 py-3 font-semibold">{t('items_col')}</th>
+                <th className="hidden sm:table-cell text-center px-4 py-3 font-semibold">{t('items_col')}</th>
                 <th
                   className="text-right px-4 py-3 font-semibold cursor-pointer select-none"
                   onClick={() => handleSort('total')}
@@ -341,7 +341,7 @@ export default function OrdersPage() {
                   </span>
                 </th>
                 <th
-                  className="text-left px-4 py-3 font-semibold cursor-pointer select-none"
+                  className="hidden sm:table-cell text-left px-4 py-3 font-semibold cursor-pointer select-none"
                   onClick={() => handleSort('date')}
                 >
                   <span className="inline-flex items-center gap-1">
@@ -358,7 +358,7 @@ export default function OrdersPage() {
                     <span className="material-symbols-outlined text-[14px]">{sortIcon('status')}</span>
                   </span>
                 </th>
-                <th className="text-center px-4 py-3 font-semibold">{t('payment_status')}</th>
+                <th className="hidden sm:table-cell text-center px-4 py-3 font-semibold">{t('payment_status')}</th>
                 <th className="text-center px-4 py-3 font-semibold w-10"></th>
               </tr>
             </thead>
@@ -370,11 +370,11 @@ export default function OrdersPage() {
                     <tr key={n} className="animate-pulse">
                       <td className="px-4 py-3"><div className="h-4 w-24 bg-surface-container-high rounded" /></td>
                       <td className="px-4 py-3"><div className="h-4 w-32 bg-surface-container-high rounded" /></td>
-                      <td className="px-4 py-3 text-center"><div className="h-4 w-6 bg-surface-container-high rounded mx-auto" /></td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-center"><div className="h-4 w-6 bg-surface-container-high rounded mx-auto" /></td>
                       <td className="px-4 py-3 text-right"><div className="h-4 w-20 bg-surface-container-high rounded ml-auto" /></td>
-                      <td className="px-4 py-3"><div className="h-4 w-28 bg-surface-container-high rounded" /></td>
+                      <td className="hidden sm:table-cell px-4 py-3"><div className="h-4 w-28 bg-surface-container-high rounded" /></td>
                       <td className="px-4 py-3 text-center"><div className="h-5 w-20 bg-surface-container-high rounded-full mx-auto" /></td>
-                      <td className="px-4 py-3 text-center"><div className="h-5 w-16 bg-surface-container-high rounded-full mx-auto" /></td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-center"><div className="h-5 w-16 bg-surface-container-high rounded-full mx-auto" /></td>
                       <td className="px-4 py-3 text-center"><div className="h-4 w-4 bg-surface-container-high rounded mx-auto" /></td>
                     </tr>
                   ))}
@@ -393,11 +393,11 @@ export default function OrdersPage() {
                     >
                       <td className="px-4 py-3 font-mono font-medium text-on-surface">{o.orderId}</td>
                       <td className="px-4 py-3 text-on-surface">{o.branchName}</td>
-                      <td className="px-4 py-3 text-center text-on-surface-variant">{o.items.length}</td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-center text-on-surface-variant">{o.items.length}</td>
                       <td className="px-4 py-3 text-right font-medium text-on-surface">
                         ${o.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}
                       </td>
-                      <td className="px-4 py-3 text-on-surface-variant whitespace-nowrap">
+                      <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant whitespace-nowrap">
                         {new Date(createdAtStr).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-US', {
                           day: '2-digit',
                           month: 'short',
@@ -407,7 +407,7 @@ export default function OrdersPage() {
                         })}
                       </td>
                       <td className="px-4 py-3 text-center">{statusBadge(o.status)}</td>
-                      <td className="px-4 py-3 text-center">
+                      <td className="hidden sm:table-cell px-4 py-3 text-center">
                         {o.invoiceNumber ? (
                           <Link
                             href="/admin/invoices"
