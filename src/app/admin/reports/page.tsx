@@ -397,10 +397,10 @@ export default function ReportsPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-surface-container-high text-on-surface-variant">
-                    <th className="text-left px-4 py-3 font-semibold">SKU</th>
+                    <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">SKU</th>
                     <th className="text-left px-4 py-3 font-semibold">{t('items_col')}</th>
                     <th className="text-right px-4 py-3 font-semibold">{t('total_stock_qty')}</th>
-                    <th className="text-right px-4 py-3 font-semibold">{t('min_order_amount')}</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">{t('min_order_amount')}</th>
                     <th className="text-center px-4 py-3 font-semibold">{t('status')}</th>
                   </tr>
                 </thead>
@@ -409,10 +409,10 @@ export default function ReportsPage() {
                     .filter((p) => p.stock <= p.minStock)
                     .map((p) => (
                       <tr key={p.id} className="hover:bg-surface-container-low">
-                        <td className="px-4 py-3 font-mono text-xs">{p.sku}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 font-mono text-xs">{p.sku}</td>
                         <td className="px-4 py-3 text-on-surface">{p.nameTh}</td>
                         <td className="px-4 py-3 text-right font-medium text-red-600">{p.stock}</td>
-                        <td className="px-4 py-3 text-right text-on-surface-variant">{p.minStock}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface-variant">{p.minStock}</td>
                         <td className="px-4 py-3 text-center">
                           <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${p.stock === 0 ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}`}>
                             {p.stock === 0 ? 'หมด' : 'ใกล้หมด'}
@@ -464,9 +464,9 @@ export default function ReportsPage() {
                 <thead>
                   <tr className="bg-surface-container-high text-on-surface-variant">
                     <th className="text-left px-4 py-3 font-semibold">{t('branch_col')}</th>
-                    <th className="text-right px-4 py-3 font-semibold">{t('total_orders')}</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">{t('total_orders')}</th>
                     <th className="text-right px-4 py-3 font-semibold">{t('revenue')}</th>
-                    <th className="text-right px-4 py-3 font-semibold">{t('avg_per_order')}</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">{t('avg_per_order')}</th>
                     <th className="text-right px-4 py-3 font-semibold">{t('share_percent')}</th>
                   </tr>
                 </thead>
@@ -481,11 +481,11 @@ export default function ReportsPage() {
                           <span className="font-medium text-primary mr-2">{b.code}</span>
                           <span className="text-on-surface">{b.name}</span>
                         </td>
-                        <td className="px-4 py-3 text-right text-on-surface">{b.orders}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface">{b.orders}</td>
                         <td className="px-4 py-3 text-right font-medium text-on-surface">
                           ${b.revenue.toLocaleString()}
                         </td>
-                        <td className="px-4 py-3 text-right text-on-surface-variant">
+                        <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface-variant">
                           ${avg.toLocaleString()}
                         </td>
                         <td className="px-4 py-3 text-right text-on-surface-variant">{pct}%</td>
@@ -635,11 +635,11 @@ export default function ReportsPage() {
                 <thead>
                   <tr className="bg-surface-container-high text-on-surface-variant">
                     <th className="text-left px-4 py-3 font-semibold">{locale === 'th' ? 'วันที่' : 'Date'}</th>
-                    <th className="text-left px-4 py-3 font-semibold">{locale === 'th' ? 'ประเภท' : 'Category'}</th>
+                    <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{locale === 'th' ? 'ประเภท' : 'Category'}</th>
                     <th className="text-left px-4 py-3 font-semibold">{locale === 'th' ? 'รายละเอียด' : 'Description'}</th>
-                    <th className="text-left px-4 py-3 font-semibold">{locale === 'th' ? 'จ่ายให้' : 'Paid to'}</th>
+                    <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{locale === 'th' ? 'จ่ายให้' : 'Paid to'}</th>
                     <th className="text-right px-4 py-3 font-semibold">{locale === 'th' ? 'จำนวน' : 'Amount'}</th>
-                    <th className="text-right px-4 py-3 font-semibold">GST</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">GST</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/20">
@@ -648,15 +648,15 @@ export default function ReportsPage() {
                       <td className="px-4 py-3 text-on-surface-variant whitespace-nowrap">
                         {new Date(e.date).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-AU', { day: 'numeric', month: 'short', year: '2-digit' })}
                       </td>
-                      <td className="px-4 py-3 text-on-surface">
+                      <td className="hidden sm:table-cell px-4 py-3 text-on-surface">
                         {locale === 'th' ? expenseCategoryLabels[e.category].th : expenseCategoryLabels[e.category].en}
                       </td>
                       <td className="px-4 py-3 text-on-surface">{e.description || '—'}</td>
-                      <td className="px-4 py-3 text-on-surface-variant">{e.paidTo || '—'}</td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant">{e.paidTo || '—'}</td>
                       <td className="px-4 py-3 text-right font-medium text-on-surface">
                         ${e.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </td>
-                      <td className="px-4 py-3 text-right text-on-surface-variant">
+                      <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface-variant">
                         {e.gstAmount ? `$${e.gstAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}` : '—'}
                       </td>
                     </tr>

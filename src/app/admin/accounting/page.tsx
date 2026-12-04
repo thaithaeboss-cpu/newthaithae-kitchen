@@ -413,25 +413,25 @@ export default function AccountingPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-surface-container-high text-on-surface-variant">
-                      <th className="text-left px-4 py-3 font-semibold">{t('date')}</th>
+                      <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{t('date')}</th>
                       <th className="text-center px-4 py-3 font-semibold">{t('status')}</th>
                       <th className="text-left px-4 py-3 font-semibold">{t('description') || 'รายละเอียด'}</th>
-                      <th className="text-left px-4 py-3 font-semibold">{t('reference') || 'อ้างอิง'}</th>
+                      <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{t('reference') || 'อ้างอิง'}</th>
                       <th className="text-right px-4 py-3 font-semibold">{t('amount')}</th>
-                      <th className="text-center px-4 py-3 font-semibold">{t('payment_status')}</th>
+                      <th className="hidden sm:table-cell text-center px-4 py-3 font-semibold">{t('payment_status')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-outline-variant/20">
                     {mergedEntries.map((e) => (
                       <tr key={`${e.type}-${e.id}`} className="hover:bg-surface-container-low transition-colors">
-                        <td className="px-4 py-3 text-on-surface-variant whitespace-nowrap">{e.date}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant whitespace-nowrap">{e.date}</td>
                         <td className="px-4 py-3 text-center">{typeBadge(e.type)}</td>
                         <td className="px-4 py-3 text-on-surface">{e.description}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-on-surface-variant">{e.reference}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 font-mono text-xs text-on-surface-variant">{e.reference}</td>
                         <td className={`px-4 py-3 text-right font-medium ${e.type === 'expense' ? 'text-red-600' : 'text-green-700'}`}>
                           {e.type === 'expense' ? '-' : ''}${e.amount.toLocaleString()}
                         </td>
-                        <td className="px-4 py-3 text-center">{statusBadge(e.paymentStatus)}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 text-center">{statusBadge(e.paymentStatus)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -459,8 +459,8 @@ export default function AccountingPage() {
                     <th className="text-left px-4 py-3 font-semibold">{t('invoice_number')}</th>
                     <th className="text-left px-4 py-3 font-semibold">{t('customer_branch')}</th>
                     <th className="text-right px-4 py-3 font-semibold">{t('amount')}</th>
-                    <th className="text-left px-4 py-3 font-semibold">{t('date')}</th>
-                    <th className="text-center px-4 py-3 font-semibold">{t('payment_status')}</th>
+                    <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{t('date')}</th>
+                    <th className="hidden sm:table-cell text-center px-4 py-3 font-semibold">{t('payment_status')}</th>
                     <th className="text-center px-4 py-3 font-semibold">{t('actions')}</th>
                   </tr>
                 </thead>
@@ -475,8 +475,8 @@ export default function AccountingPage() {
                         <td className="px-4 py-3 text-right font-medium text-on-surface">
                           ${inv.amount.toLocaleString()}
                         </td>
-                        <td className="px-4 py-3 text-on-surface-variant">{entryDate(entry)}</td>
-                        <td className="px-4 py-3 text-center">{statusBadge(status)}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant">{entryDate(entry)}</td>
+                        <td className="hidden sm:table-cell px-4 py-3 text-center">{statusBadge(status)}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-center gap-1">
                             <button className="p-1.5 rounded-lg hover:bg-surface-container-high" title={t('view_invoice')}>
@@ -515,10 +515,10 @@ export default function AccountingPage() {
                   <tr className="bg-surface-container-high text-on-surface-variant">
                     <th className="text-left px-4 py-3 font-semibold">{t('month')}</th>
                     <th className="text-right px-4 py-3 font-semibold">{t('revenue')}</th>
-                    <th className="text-right px-4 py-3 font-semibold">{t('expenses')}</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">{t('expenses')}</th>
                     <th className="text-right px-4 py-3 font-semibold">{t('net_profit')}</th>
-                    <th className="text-right px-4 py-3 font-semibold">{t('orders_count')}</th>
-                    <th className="text-right px-4 py-3 font-semibold">{t('avg_order_value')}</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">{t('orders_count')}</th>
+                    <th className="hidden sm:table-cell text-right px-4 py-3 font-semibold">{t('avg_order_value')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/20">
@@ -528,14 +528,14 @@ export default function AccountingPage() {
                       <td className="px-4 py-3 text-right text-green-700 font-medium">
                         ${f.revenue.toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 text-right text-red-600 font-medium">
+                      <td className="hidden sm:table-cell px-4 py-3 text-right text-red-600 font-medium">
                         ${f.expenses.toLocaleString()}
                       </td>
                       <td className={`px-4 py-3 text-right font-bold ${f.profit >= 0 ? 'text-blue-700' : 'text-red-600'}`}>
                         ${f.profit.toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 text-right text-on-surface">{f.orderCount}</td>
-                      <td className="px-4 py-3 text-right text-on-surface-variant">
+                      <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface">{f.orderCount}</td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface-variant">
                         ${f.averageOrderValue.toLocaleString()}
                       </td>
                     </tr>
@@ -547,16 +547,16 @@ export default function AccountingPage() {
                     <td className="px-4 py-3 text-right text-green-700">
                       ${financialSummary.reduce((s, f) => s + f.revenue, 0).toLocaleString()}
                     </td>
-                    <td className="px-4 py-3 text-right text-red-600">
+                    <td className="hidden sm:table-cell px-4 py-3 text-right text-red-600">
                       ${financialSummary.reduce((s, f) => s + f.expenses, 0).toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-right text-blue-700">
                       ${financialSummary.reduce((s, f) => s + f.profit, 0).toLocaleString()}
                     </td>
-                    <td className="px-4 py-3 text-right text-on-surface">
+                    <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface">
                       {financialSummary.reduce((s, f) => s + f.orderCount, 0)}
                     </td>
-                    <td className="px-4 py-3 text-right text-on-surface-variant">-</td>
+                    <td className="hidden sm:table-cell px-4 py-3 text-right text-on-surface-variant">-</td>
                   </tr>
                 </tfoot>
               </table>

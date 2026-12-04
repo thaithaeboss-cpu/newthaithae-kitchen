@@ -354,18 +354,18 @@ export default function StockPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-surface-container-high text-on-surface-variant">
-                  <th className="text-left px-4 py-3 font-semibold">{t('todays_date')}</th>
+                  <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{t('todays_date')}</th>
                   <th className="text-left px-4 py-3 font-semibold">{locale === 'th' ? 'สินค้า' : 'Product'}</th>
                   <th className="text-center px-4 py-3 font-semibold">{t('adjustment_type')}</th>
                   <th className="text-right px-4 py-3 font-semibold">{t('quantity')}</th>
-                  <th className="text-left px-4 py-3 font-semibold">{t('reason')}</th>
-                  <th className="text-left px-4 py-3 font-semibold">{locale === 'th' ? 'ผู้ดำเนินการ' : 'Operator'}</th>
+                  <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{t('reason')}</th>
+                  <th className="hidden sm:table-cell text-left px-4 py-3 font-semibold">{locale === 'th' ? 'ผู้ดำเนินการ' : 'Operator'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/20">
                 {adjustments.map((a) => (
                   <tr key={a.id} className="hover:bg-surface-container-low transition-colors">
-                    <td className="px-4 py-3 text-on-surface-variant whitespace-nowrap">
+                    <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant whitespace-nowrap">
                       {new Date(a.createdAt).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-US', { day: '2-digit', month: 'short', year: '2-digit' })}
                     </td>
                     <td className="px-4 py-3 font-medium text-on-surface">{a.productName}</td>
@@ -373,8 +373,8 @@ export default function StockPage() {
                     <td className="px-4 py-3 text-right font-medium text-on-surface">
                       {a.type === 'add' ? '+' : a.type === 'remove' ? '-' : ''}{Math.abs(a.quantity)}
                     </td>
-                    <td className="px-4 py-3 text-on-surface-variant">{a.reason}</td>
-                    <td className="px-4 py-3 text-on-surface-variant">{a.performedBy}</td>
+                    <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant">{a.reason}</td>
+                    <td className="hidden sm:table-cell px-4 py-3 text-on-surface-variant">{a.performedBy}</td>
                   </tr>
                 ))}
                 {adjustments.length === 0 && (
