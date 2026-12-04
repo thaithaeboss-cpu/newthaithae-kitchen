@@ -40,6 +40,17 @@ export default function OrdersPage() {
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
+  // Orders ticked for "print combined" (print only — creates no records).
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+
+  function toggleSelect(id: string) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   useEffect(() => {
     loadSettings().then(setSettings);
@@ -59,7 +70,36 @@ export default function OrdersPage() {
     }
   }, []);
 
-  function printOrderSlip(order: Order) {
+  // Shared print stylesheet for a purchase-order slip. Each order is wrapped
+  // in a .slip block so combined prints put one order per page.
+  const SLIP_STYLE = `
+        * { box-sizing: border-box; }
+        body { font-family: sans-serif; font-size: 13px; color: #111; }
+        .slip { page-break-after: always; }
+        .slip:last-child { page-break-after: auto; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; border-bottom: 2px solid #111; margin-bottom: 20px; }
+        .company { flex: 1; }
+        .company h1 { margin: 0 0 2px; font-size: 18px; }
+        .company p { margin: 2px 0; font-size: 12px; color: #555; }
+        .order-title { text-align: right; }
+        .order-title h2 { margin: 0 0 4px; font-size: 22px; color: #00342b; }
+        .order-title p { margin: 2px 0; font-size: 12px; color: #555; }
+        .bill-section { display: flex; gap: 32px; margin-bottom: 20px; }
+        .bill-box { flex: 1; background: #f9fafb; border-radius: 8px; padding: 12px 14px; }
+        .bill-box h4 { margin: 0 0 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #888; }
+        .bill-box p { margin: 2px 0; font-size: 13px; font-weight: 600; }
+        .bill-box .sub { font-weight: 400; color: #555; font-size: 12px; }
+        table { width: 100%; border-collapse: collapse; }
+        thead tr { background: #f3f4f6; }
+        th { padding: 8px 12px; text-align: left; font-size: 11px; color: #666; text-transform: uppercase; letter-spacing:.05em; }
+        .total-row td { padding: 12px 12px; font-weight: bold; font-size: 15px; border-top: 2px solid #111; }
+        .footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #888; text-align: center; }
+        @page { margin: 15mm; size: A4; }
+        @media print { body { margin: 0; } }
+  `;
+
+  // Build the inner HTML (one `.slip` block) for a single order.
+  function buildSlipBody(order: Order): string {
     const rows = order.items.map((item) => {
       const name = locale === 'th' ? item.nameTh : (item.nameEn || item.nameTh);
       return `<tr>
@@ -96,33 +136,7 @@ export default function OrdersPage() {
     const coAddress = co?.companyAddress ?? '';
     const coTaxId = co?.taxId ?? '';
 
-    const html = `<!DOCTYPE html><html><head>
-      <meta charset="utf-8"/>
-      <title>Order ${order.orderId}</title>
-      <style>
-        * { box-sizing: border-box; }
-        body { font-family: sans-serif; font-size: 13px; color: #111; }
-        .header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; border-bottom: 2px solid #111; margin-bottom: 20px; }
-        .company { flex: 1; }
-        .company h1 { margin: 0 0 2px; font-size: 18px; }
-        .company p { margin: 2px 0; font-size: 12px; color: #555; }
-        .order-title { text-align: right; }
-        .order-title h2 { margin: 0 0 4px; font-size: 22px; color: #00342b; }
-        .order-title p { margin: 2px 0; font-size: 12px; color: #555; }
-        .bill-section { display: flex; gap: 32px; margin-bottom: 20px; }
-        .bill-box { flex: 1; background: #f9fafb; border-radius: 8px; padding: 12px 14px; }
-        .bill-box h4 { margin: 0 0 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #888; }
-        .bill-box p { margin: 2px 0; font-size: 13px; font-weight: 600; }
-        .bill-box .sub { font-weight: 400; color: #555; font-size: 12px; }
-        table { width: 100%; border-collapse: collapse; }
-        thead tr { background: #f3f4f6; }
-        th { padding: 8px 12px; text-align: left; font-size: 11px; color: #666; text-transform: uppercase; letter-spacing:.05em; }
-        .total-row td { padding: 12px 12px; font-weight: bold; font-size: 15px; border-top: 2px solid #111; }
-        .footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #888; text-align: center; }
-        @page { margin: 15mm; size: A4; }
-        @media print { body { margin: 0; } }
-      </style>
-    </head><body>
+    return `<div class="slip">
       <div class="header">
         <div class="company">
           ${logoHtml}
@@ -168,9 +182,26 @@ export default function OrdersPage() {
       ${order.notes ? `<div style="margin-top:16px;padding:10px 14px;background:#fffbeb;border-radius:6px;font-size:12px;color:#92400e;"><strong>${locale === 'th' ? 'หมายเหตุ' : 'Note'}:</strong> ${order.notes}</div>` : ''}
       ${bankHtml}
       <div class="footer">${coName}${coTaxId ? ` &nbsp;·&nbsp; ABN/Tax ID: ${coTaxId}` : ''} &nbsp;·&nbsp; ${locale === 'th' ? 'พิมพ์เมื่อ' : 'Printed'}: ${new Date().toLocaleString(locale === 'th' ? 'th-TH' : 'en-AU')}</div>
-    </body></html>`;
+    </div>`;
+  }
 
-    setPrintHtml(html);
+  function wrapSlipDoc(bodies: string, title: string): string {
+    return `<!DOCTYPE html><html><head>
+      <meta charset="utf-8"/>
+      <title>${title}</title>
+      <style>${SLIP_STYLE}</style>
+    </head><body>${bodies}</body></html>`;
+  }
+
+  function printOrderSlip(order: Order) {
+    setPrintHtml(wrapSlipDoc(buildSlipBody(order), `Order ${order.orderId}`));
+  }
+
+  // Combine several orders into one printable document (one order per page).
+  function printCombinedSlips(orderList: Order[]) {
+    if (orderList.length === 0) return;
+    const bodies = orderList.map((o) => buildSlipBody(o)).join('');
+    setPrintHtml(wrapSlipDoc(bodies, `Orders (${orderList.length})`));
   }
 
   const filtered = orders
@@ -211,6 +242,23 @@ export default function OrdersPage() {
     if (sortField !== field) return 'unfold_more';
     return sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward';
   };
+
+  // Orders currently ticked (from the full list, so selection survives filtering).
+  const selectedOrders = orders.filter((o) => selectedIds.has(o.id));
+  const allFilteredSelected =
+    filtered.length > 0 && filtered.every((o) => selectedIds.has(o.id));
+
+  function toggleSelectAll() {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (filtered.length > 0 && filtered.every((o) => prev.has(o.id))) {
+        filtered.forEach((o) => next.delete(o.id));
+      } else {
+        filtered.forEach((o) => next.add(o.id));
+      }
+      return next;
+    });
+  }
 
   const statusLabelMap: Record<OrderStatus, string> = {
     new: t('status_new'),
@@ -255,7 +303,16 @@ export default function OrdersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
         <h1 className="text-2xl font-headline font-bold text-on-surface">{t('order_history_page')}</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {selectedOrders.length > 0 && (
+            <button
+              onClick={() => printCombinedSlips(selectedOrders)}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold hover:opacity-90"
+            >
+              <span className="material-symbols-outlined text-[18px]">print</span>
+              {locale === 'th' ? `พิมพ์รวม (${selectedOrders.length})` : `Print combined (${selectedOrders.length})`}
+            </button>
+          )}
           <button className="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface rounded-lg text-sm font-medium border border-outline-variant/30 hover:opacity-90">
             <span className="material-symbols-outlined text-[18px]">download</span>
             {t('export')}
@@ -328,6 +385,15 @@ export default function OrdersPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-surface-container-high text-on-surface-variant">
+                <th className="no-print px-3 py-3 w-10 text-center">
+                  <input
+                    type="checkbox"
+                    checked={allFilteredSelected}
+                    onChange={toggleSelectAll}
+                    aria-label={locale === 'th' ? 'เลือกทั้งหมด' : 'Select all'}
+                    className="w-4 h-4 accent-primary cursor-pointer align-middle"
+                  />
+                </th>
                 <th className="text-left px-4 py-3 font-semibold">{t('order_number')}</th>
                 <th className="text-left px-4 py-3 font-semibold">{t('branch_col')}</th>
                 <th className="hidden sm:table-cell text-center px-4 py-3 font-semibold">{t('items_col')}</th>
@@ -368,6 +434,7 @@ export default function OrdersPage() {
                 <>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <tr key={n} className="animate-pulse">
+                      <td className="no-print px-3 py-3 text-center"><div className="h-4 w-4 bg-surface-container-high rounded mx-auto" /></td>
                       <td className="px-4 py-3"><div className="h-4 w-24 bg-surface-container-high rounded" /></td>
                       <td className="px-4 py-3"><div className="h-4 w-32 bg-surface-container-high rounded" /></td>
                       <td className="hidden sm:table-cell px-4 py-3 text-center"><div className="h-4 w-6 bg-surface-container-high rounded mx-auto" /></td>
@@ -391,6 +458,15 @@ export default function OrdersPage() {
                       className="hover:bg-surface-container-low transition-colors cursor-pointer"
                       onClick={() => setExpandedId(expandedId === o.id ? null : o.id)}
                     >
+                      <td className="no-print px-3 py-3 text-center" onClick={(e) => e.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.has(o.id)}
+                          onChange={() => toggleSelect(o.id)}
+                          aria-label={locale === 'th' ? `เลือกออเดอร์ ${o.orderId}` : `Select order ${o.orderId}`}
+                          className="w-4 h-4 accent-primary cursor-pointer align-middle"
+                        />
+                      </td>
                       <td className="px-4 py-3 font-mono font-medium text-on-surface">{o.orderId}</td>
                       <td className="px-4 py-3 text-on-surface">{o.branchName}</td>
                       <td className="hidden sm:table-cell px-4 py-3 text-center text-on-surface-variant">{o.items.length}</td>
@@ -436,7 +512,7 @@ export default function OrdersPage() {
                     </tr>
                     {expandedId === o.id && (
                       <tr key={`${o.id}-detail`}>
-                        <td colSpan={8} className="px-4 py-4 bg-surface-container">
+                        <td colSpan={9} className="px-4 py-4 bg-surface-container">
                           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             <div>
                               <h4 className="text-sm font-semibold text-on-surface mb-2">{t('order_items')}</h4>
