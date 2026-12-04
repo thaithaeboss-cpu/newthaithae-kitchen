@@ -562,7 +562,7 @@ export default function FulfillmentPage() {
         <p className="text-xs font-bold tracking-widest text-on-surface-variant/60 uppercase">
           {t('order_management')}
         </p>
-        <h1 className="text-3xl font-headline font-bold text-on-surface mt-1">
+        <h1 className="text-2xl sm:text-3xl font-headline font-bold text-on-surface mt-1">
           {t('order_fulfillment_title')}
         </h1>
       </div>
@@ -633,7 +633,7 @@ export default function FulfillmentPage() {
 
       {/* Tabs */}
       <div className="border-b border-outline-variant/30">
-        <nav className="flex gap-6">
+        <nav className="flex gap-5 sm:gap-6 overflow-x-auto">
           {tabConfig.map((tab) => {
             const count = ordersByTab[tab.key].length;
             const isActive = activeTab === tab.key;
@@ -642,7 +642,7 @@ export default function FulfillmentPage() {
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
                 className={`
-                  relative pb-3 text-sm font-medium transition-colors flex items-center gap-2
+                  relative pb-3 text-sm font-medium transition-colors flex items-center gap-2 shrink-0 whitespace-nowrap
                   ${isActive
                     ? 'text-on-surface font-bold border-b-2 border-primary'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -708,7 +708,7 @@ export default function FulfillmentPage() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 animate-pulse"
+                className="bg-surface-container-lowest rounded-xl p-4 sm:p-6 border border-outline-variant/30 animate-pulse"
               >
                 <div className="flex items-center gap-2">
                   <div className="h-6 w-24 bg-surface-container-high rounded-lg" />
@@ -754,7 +754,7 @@ export default function FulfillmentPage() {
           return (
             <div
               key={order.id}
-              className={`bg-surface-container-lowest rounded-xl p-6 border transition-shadow hover:shadow-md ${
+              className={`bg-surface-container-lowest rounded-xl p-4 sm:p-6 border transition-shadow hover:shadow-md ${
                 isSelected
                   ? 'border-primary ring-2 ring-primary/20'
                   : 'border-outline-variant/30'
